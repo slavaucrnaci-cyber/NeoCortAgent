@@ -1,0 +1,44 @@
+🛠 КАК ИСПОЛЬЗОВАТЬ ПАКЕТ
+Скопируйте каждый блок в файл с указанным именем.
+Заполните .env реальными ключами.
+Создайте GCS-бакет и секреты в GCP Secret Manager.
+Запустите bash deploy_cloudrun.sh.
+Откройте https://<your-url>/docs → тестируйте HTTP и WebSocket.
+
+
+🚀 КАК ЗАПУСТИТЬ
+1. Локально
+pip install python-telegram-bot websockets httpx
+python adapters/telegram_bot.py
+
+2. Вместе с основным сервисом
+docker compose up -d neocortex-api telegram-bot
+
+3. В Cloud Run (как отдельный сервис)
+gcloud run deploy neocortex-tg-bot \
+  --source . \
+  --dockerfile Dockerfile.bot \
+  --region europe-west4 \
+  --platform managed \
+  --memory 512Mi \
+  --cpu 1 \
+  --max-instances 2 \
+  --set-env-vars NEOCORTEX_API_URL=https://neocortex-api-xxxxx-ew.a.run.app,NEOCORTEX_API_KEY=prod-key-1,TELEGRAM_BOT_TOKEN=...
+
+  🚀 ДЕПЛОЙ (ОБНОВЛЁННЫЙ)
+  # 1. Установка зависимостей
+pip install python-telegram-bot>=21.0 websockets>=12.0 httpx>=0.27.0 langsmith>=0.1.0
+
+# 2. Запуск
+python adapters/telegram_bot.py
+
+# 3. Cloud Run (отдельный сервис)
+gcloud run deploy neocortex-tg-bot \
+  --source . \
+  --dockerfile Dockerfile.bot \
+  --region europe-west4 --platform managed \
+  --memory 1Gi --cpu 1 --max-instances 3 \
+  --set-env-vars NEOCORTEX_API_URL=https://...,LANGSMITH_API_KEY=lsv2_...,TELEGRAM_BOT_TOKEN=...
+
+
+  

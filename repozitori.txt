@@ -1,0 +1,26 @@
+neocortex-agent/
+├── requirements.txt
+├── Dockerfile
+├── .env.example
+├── deploy_cloudrun.sh
+├── src/
+│   ├── config/settings.py
+│   ├── core/contracts.py
+│   ├── core/agent_state.py
+│   ├── blocks/b1_sensory.py
+│   ├── blocks/b3_shadow.py
+│   ├── blocks/b4_aqal.py
+│   ├── blocks/b5_synthesis.py
+│   ├── blocks/b7_vcs.py
+│   ├── graph/neocortex_graph.py
+│   ├── utils/logger.py
+│   ├── utils/prompts/wuxing.py
+│   ├── utils/prompts/ego_stages.py
+│   ├── utils/prompts/shadow.py
+│   ├── utils/wearables/base.py
+│   ├── utils/wearables/oura.py
+│   ├── api/main.py
+│   ├── api/schemas.py
+│   ├── api/auth.py
+│   ├── api/websocket.py
+└── PASSPORT_SYSTEM.md

@@ -1,0 +1,11 @@
+  telegram-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.bot
+    env_file: .env
+    depends_on:
+      - neocortex-api
+    restart: unless-stopped
+    # Бот не требует открытых портов, только outbound к API и Telegram API
+
+    #Добавьте сервис бота в существующий файл:

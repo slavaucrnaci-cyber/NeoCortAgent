@@ -1,0 +1,10 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+# Добавляем зависимости для бота в общий requirements.txt или создаём отдельный
+RUN pip install --no-cache-dir python-telegram-bot>=21.0 websockets>=12.0 httpx>=0.27.0
+COPY adapters/telegram_bot.py .
+USER 1000
+CMD ["python", "telegram_bot.py"]
+
+#Назначение: Минимальный образ для бота (отдельно от основного API).
